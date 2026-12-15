@@ -2,6 +2,8 @@
 
 Portfolio piece: a photo studio. The studio, its address and prices are made up.
 
+Live: https://proiavka-photo.kirilion4ik0608.workers.dev
+
 Vue 3, GSAP, Cloudflare Worker, D1. Ukrainian and English.
 
 - The home page is lit like a darkroom. The pointer is a lamp: photos come out where it shines, and a switch in the header turns the normal light on.
