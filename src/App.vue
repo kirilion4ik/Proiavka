@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { LOCALES, ScrollTrigger, calm, gsap, locale, room, setMotion, t } from './app.js'
+import { LOCALES, ScrollTrigger, calm, gsap, light, locale, room, setMotion, t } from './app.js'
 import Safelight from './components/Safelight.vue'
 import Viewer from './components/Viewer.vue'
 
@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="bar" :class="{ away }" @focusin="away = false">
     <RouterLink class="brand" :to="{ name: 'home', params }">{{ t('brand') }}</RouterLink>
-    <button v-if="!calm && room.scene > 0" class="lamp" type="button" role="switch" :aria-checked="room.lamp" @click="room.lamp = !room.lamp"><i aria-hidden="true" />{{ t('nav.light') }}</button>
+    <button v-if="!calm && !light && room.scene > 0" class="lamp" type="button" role="switch" :aria-checked="room.lamp" @click="room.lamp = !room.lamp"><i aria-hidden="true" />{{ t('nav.light') }}</button>
     <div class="langs" role="group" :aria-label="t('nav.language')">
       <button v-for="l in LOCALES" :key="l" type="button" :lang="l" :aria-pressed="l === locale" @click="switchTo(l)">{{ l === 'uk' ? 'Укр' : 'Eng' }}</button>
     </div>
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
   </footer>
 
   <Viewer />
-  <Safelight v-if="!calm" />
+  <Safelight v-if="!calm && !light" />
 </template>
 
 <style scoped>

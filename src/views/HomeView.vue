@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ScrollTrigger, calm, film, gsap, length, loadShop, locale, look, money, room, shop, t, tr } from '../app.js'
+import { ScrollTrigger, calm, film, gsap, length, light, loadShop, locale, look, money, room, shop, t, tr } from '../app.js'
 import { COVER, alt, series } from '../photos.js'
 import Photo from '../components/Photo.vue'
 import Wall from '../components/Wall.vue'
@@ -45,6 +45,7 @@ onMounted(async () => {
       gsap.fromTo(s, { scrollLeft: () => (i % 2 ? end() : 0) }, { scrollLeft: () => (i % 2 ? 0 : end()), ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true } })
     })
 
+    if (light) return
     // The print comes out of the tray, then somebody turns the light on
     const print = q('.print img')[0]
     const paper = { d: 0 }
@@ -70,7 +71,7 @@ onBeforeUnmount(() => {
       <h1 class="name" :aria-label="t('brand')"><span v-for="(l, i) in letters" :key="i" aria-hidden="true">{{ l }}</span></h1>
       <div class="intro">
         <p class="lead">{{ t('hero.text') }}</p>
-        <p>{{ t('hero.hint') }}</p>
+        <p>{{ t(light ? 'hero.hintLight' : 'hero.hint') }}</p>
         <RouterLink class="btn" :to="{ name: 'booking', params: { locale } }">{{ t('hero.button') }}</RouterLink>
       </div>
     </section>
@@ -87,7 +88,7 @@ onBeforeUnmount(() => {
       </article>
     </section>
 
-    <section class="tray" :class="{ still: calm }">
+    <section v-if="!light" class="tray" :class="{ still: calm }">
       <div class="desk">
         <div class="print"><img src="/photos/move-1.webp" :alt="alt('move-1')" /></div>
         <ol><li v-for="(line, i) in t('tray')" :key="line" class="big" :class="{ on: stage >= i }">{{ line }}</li></ol>

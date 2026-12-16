@@ -65,11 +65,13 @@ export function setMotion(on) {
 
 // ---------- the red light of the darkroom. `scene` follows the page, `lamp` is the visitor's switch.
 
-export const room = reactive({ scene: 0, lamp: calm })
+// On phones the light is always on and nothing develops, by the owner's choice.
+export const light = matchMedia('(max-width: 860px), (hover: none)').matches
+export const room = reactive({ scene: 0, lamp: calm || light })
 export const dark = computed(() => (room.lamp ? 0 : room.scene))
 
 // How far a photo has come out on the paper, 0 to 1
-export const film = (d) => ({ filter: `contrast(${0.25 + 0.75 * d}) brightness(${3 - 2 * d}) saturate(${d})` })
+export const film = (d) => ({ filter: light ? 'none' : `contrast(${0.25 + 0.75 * d}) brightness(${3 - 2 * d}) saturate(${d})` })
 export const develop = (img, vars = {}) => gsap.fromTo(img, film(0), { ...film(1), duration: 1.5, ease: 'power2.out', clearProps: 'filter', ...vars })
 
 export const viewer = reactive({ list: [], at: -1, from: null })

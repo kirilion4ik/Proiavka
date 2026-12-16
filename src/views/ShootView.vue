@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { api, calm, day, errorText, film, gsap, length, loadShop, locale, money, t, tr } from '../app.js'
+import { api, calm, day, errorText, film, gsap, length, light, loadShop, locale, money, t, tr } from '../app.js'
 import { COVER } from '../photos.js'
 import Photo from '../components/Photo.vue'
 
@@ -56,7 +56,7 @@ onMounted(async () => {
       <Photo class="cover" :name="COVER[row.slug]" sizes="(max-width: 860px) 100vw, 40vw" eager />
       <div class="info">
         <h1>{{ t(`shoot.${row.status}`) }}</h1>
-        <p class="lead">{{ t(`shoot.about.${row.status}`) }}</p>
+        <p class="lead">{{ t(`shoot.about.${light && row.status === 'new' ? 'newLight' : row.status}`) }}</p>
         <dl v-if="row.status !== 'cancelled'" class="num">
           <div><dt>{{ t('shoot.what') }}</dt><dd>{{ tr(row, 'name') }}, {{ length(row.minutes) }}, {{ t('kinds.frames', { n: row.frames }) }}</dd></div>
           <div><dt>{{ t('shoot.when') }}</dt><dd>{{ day(row.date, { weekday: 'long', day: 'numeric', month: 'long' }) }}, {{ row.slot }}:00</dd></div>

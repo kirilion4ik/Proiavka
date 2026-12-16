@@ -19,6 +19,7 @@
   "hero": {
     "text": "A photo studio. We shoot people and things the way you want to remember them.",
     "hint": "Drag the wall of prints any way you like. Where there is light, they develop.",
+    "hintLight": "Drag the wall of prints sideways. Tap a print to open it.",
     "button": "Book a shoot"
   },
   "rolls": "Series of photos",
@@ -53,6 +54,7 @@
     "cancelled": "Shoot cancelled",
     "about": {
       "new": "The hour is yours. The print on this page will develop together with your order.",
+      "newLight": "The hour is yours. See you at the studio.",
       "shot": "The shoot is behind us. We are choosing and finishing the frames.",
       "ready": "Call us and we will agree on how to hand them over.",
       "cancelled": "This hour is free again."
