@@ -19,7 +19,8 @@ let seen = true
 let eye
 
 async function layout() {
-  const { clientWidth: width, clientHeight: height } = root.value
+  const width = root.value.clientWidth
+  const height = Math.min(root.value.clientHeight, innerHeight) // until the styles arrive the box grows with its prints, without end
   w = Math.max(width * 0.19, 170)
   const list = []
   heights = []

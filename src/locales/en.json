@@ -7,10 +7,19 @@
   "shopError": "The shoots did not load.",
   "nav": { "language": "Language", "light": "Light", "book": "Book" },
   "motion": { "off": "Turn animations off", "on": "Turn animations on" },
+  "back": "All work by Kirilion",
+  "demoNote": {
+    "title": "This is a demo.",
+    "text": "Please do not enter a real name, phone number or address. Nobody handles the request.",
+    "fill": "Fill in made-up details",
+    "name": "Test Demo",
+    "address": "1 Demo Street"
+  },
   "demo": "This is a portfolio piece. The studio does not exist: its name, address, phone and prices are made up, and nobody handles the bookings. The pictures were taken by authors from Unsplash, and opening a photo shows its author's name.",
   "seo": {
     "home": "Proiavka · Photo studio",
     "booking": "Book a shoot · Proiavka",
+    "bookingText": "Pick a kind of shoot, a day and a free hour. The price and the length are shown right away.",
     "shoot": "Your shoot · Proiavka",
     "admin": "Admin · Proiavka",
     "lost": "No such page · Proiavka",
@@ -21,14 +30,20 @@
     "hint": "Drag the wall of prints any way you like. Where there is light, they develop.",
     "hintLight": "Drag the wall of prints sideways. Tap a print to open it.",
     "button": "Choose a shoot",
-    "open": "Open the print"
+    "open": "Open the print",
+    "browse": "Browse photos one by one"
   },
   "rolls": "Series of photos",
+  "strip": { "hint": "The film scrolls sideways", "prev": "Previous photos", "next": "Next photos" },
   "tray": ["First the paper is blank", "Then the shadows come", "And there is that very day"],
   "kinds": { "title": "What we shoot", "frames": "{n} finished frames" },
   "viewer": { "title": "Photo viewer", "by": "Photo by", "prev": "Back", "next": "Next", "close": "Close" },
   "booking": {
     "title": "When do we shoot?",
+    "lead": "Pick a shoot, a day and an hour.",
+    "before": "Previous week",
+    "after": "Next week",
+    "none": "no free hours",
     "shoot": "Shoot",
     "day": "Day",
     "slot": "Start",

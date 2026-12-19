@@ -1,16 +1,16 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { LOCALES, ScrollTrigger, calm, gsap, light, locale, room, setMotion, t } from './app.js'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { LOCALES, ScrollTrigger, calm, gsap, light, locale, portfolio, room, setMotion, t } from './app.js'
 import Safelight from './components/Safelight.vue'
 import Viewer from './components/Viewer.vue'
 
 const route = useRoute()
-const router = useRouter()
 const foot = ref(null)
 const admin = computed(() => route.name === 'admin')
 const params = computed(() => ({ locale: locale.value }))
-const switchTo = (l) => router.replace({ name: route.name || 'home', params: { ...route.params, locale: l }, query: route.query })
+// The same page in the other language, with its choices and its place
+const there = (l) => ({ name: route.name || 'home', params: { ...route.params, locale: l }, query: route.query, hash: route.hash })
 
 // The header leaves while reading down and comes back on the way up.
 const away = ref(false)
@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
     <RouterLink class="brand" :to="{ name: 'home', params }">{{ t('brand') }}</RouterLink>
     <button v-if="!calm && !light && room.scene > 0" class="lamp" type="button" role="switch" :aria-checked="room.lamp" @click="room.lamp = !room.lamp"><i aria-hidden="true" />{{ t('nav.light') }}</button>
     <div class="langs" role="group" :aria-label="t('nav.language')">
-      <button v-for="l in LOCALES" :key="l" type="button" :lang="l" :aria-pressed="l === locale" @click="switchTo(l)">{{ l === 'uk' ? 'Укр' : 'Eng' }}</button>
+      <RouterLink v-for="l in LOCALES" :key="l" :to="there(l)" replace :lang="l" :hreflang="l">{{ l === 'uk' ? 'Укр' : 'Eng' }}</RouterLink>
     </div>
     <RouterLink v-if="!admin" class="go" :to="{ name: 'booking', params }">{{ t('nav.book') }}</RouterLink>
   </header>
@@ -63,6 +63,7 @@ onBeforeUnmount(() => {
     </template>
     <div class="small">
       <p>{{ t('demo') }}</p>
+      <a class="link" :href="portfolio()">{{ t('back') }}</a>
       <button class="link" type="button" @click="setMotion(calm)">{{ t(calm ? 'motion.on' : 'motion.off') }}</button>
     </div>
   </footer>
@@ -80,8 +81,8 @@ onBeforeUnmount(() => {
 .lamp i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform 0.4s var(--ease); }
 .lamp[aria-checked='true'] i::after { transform: translateX(20px); }
 .langs { display: flex; }
-.langs button { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 0.95rem; font-weight: 500; }
-.langs button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
+.langs a { display: inline-grid; place-items: center; color: inherit; text-decoration: none; min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 0.95rem; font-weight: 500; }
+.langs a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
 .go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 2px; background: var(--ink); color: var(--white); font-weight: 500; text-decoration: none; transition: background-color 0.35s; }
 .go:hover { background: var(--red); }
 
@@ -97,6 +98,6 @@ onBeforeUnmount(() => {
   .foot { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 /* Not enough room for everything: the word goes, the switch stays */
-@media (max-width: 520px) { .lamp { font-size: 0; } .langs button { min-width: 40px; } }
-@media (max-width: 359px) { .brand { font-size: 1.05rem; } .langs button { min-width: 34px; font-size: 0.85rem; } .lamp ~ .go { display: none; } }
+@media (max-width: 520px) { .lamp { font-size: 0; } .langs a { min-width: 40px; } }
+@media (max-width: 359px) { .brand { font-size: 1.05rem; } .langs a { min-width: 34px; font-size: 0.85rem; } .lamp ~ .go { display: none; } }
 </style>

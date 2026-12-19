@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ScrollTrigger, calm, dark, film, gsap, length, light, loadShop, locale, look, money, room, shop, t, tr } from '../app.js'
 import { COVER, PHOTOS, alt, series } from '../photos.js'
 import Photo from '../components/Photo.vue'
+import Wake from '../components/Wake.vue'
 import Wall from '../components/Wall.vue'
 
 const root = ref(null)
@@ -11,6 +12,12 @@ const letters = computed(() => [...t('brand')])
 const stage = ref(calm ? 2 : 0)
 const hint = ref(-1)
 const FRESH = PHOTOS.findIndex((p) => p.name === 'portrait-3') // the one print that is finished from the start
+// The buttons do what a swipe does, and the scroll stops moving a strip the visitor has taken over
+function slide(e, way) {
+  const strip = e.currentTarget.closest('article').querySelector('.strip')
+  ScrollTrigger.getAll().find((s) => s.trigger === strip)?.kill()
+  strip.scrollBy({ left: way * strip.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' })
+}
 let peek
 let ctx
 
@@ -38,10 +45,10 @@ onMounted(async () => {
   ctx = gsap.context((self) => {
     const q = self.selector
     gsap.fromTo(q('.name span'), { yPercent: 110, fontWeight: 900 }, { yPercent: 0, fontWeight: 250, duration: 1.5, ease: 'power4.out', stagger: 0.06, delay: 0.2 })
-    gsap.from(q('.intro > *'), { y: 24, opacity: 0, duration: 0.9, stagger: 0.12, delay: 0.9, ease: 'power3.out' })
+    gsap.from(q('.intro > *'), { y: 24, duration: 0.9, stagger: 0.08, ease: 'power3.out' })
 
-    // Strips run sideways while the page goes down, every other one backwards
-    q('.strip').forEach((s, i) => {
+    // Strips run sideways while the page goes down, every other one backwards. On a phone the finger moves them.
+    if (!light) q('.strip').forEach((s, i) => {
       const end = () => s.scrollWidth - s.clientWidth
       gsap.fromTo(s, { scrollLeft: () => (i % 2 ? end() : 0) }, { scrollLeft: () => (i % 2 ? 0 : end()), ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true } })
     })
@@ -73,7 +80,7 @@ onBeforeUnmount(() => {
       <h1 class="name" :aria-label="t('brand')"><span v-for="(l, i) in letters" :key="i" aria-hidden="true">{{ l }}</span></h1>
       <div class="intro">
         <p class="lead">{{ t('hero.text') }}</p>
-        <p>{{ t(light ? 'hero.hintLight' : 'hero.hint') }}</p>
+        <div><p>{{ t(light ? 'hero.hintLight' : 'hero.hint') }}</p><button class="link" type="button" @click="look(PHOTOS, FRESH, null)">{{ t('hero.browse') }}</button><Wake /></div>
         <RouterLink class="btn pick" :class="{ night: dark > 0 }" data-lit :to="{ name: 'home', params: { locale }, hash: '#kinds' }">{{ t('hero.button') }}<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1v17M1 11l7 7 7-7" /></svg></RouterLink>
       </div>
     </section>
@@ -84,6 +91,11 @@ onBeforeUnmount(() => {
       <p v-else-if="shop.state === 'error'" class="wait">{{ t('shopError') }} <button class="link" type="button" @click="loadShop">{{ t('retry') }}</button></p>
       <article v-for="s in shop.shoots" v-else :key="s.id">
         <div class="head"><h3 class="big">{{ tr(s, 'name') }}</h3><p class="lead">{{ tr(s, 'about') }}</p></div>
+        <div class="turn">
+          <p>{{ t('strip.hint') }}</p>
+          <button type="button" @click="slide($event, -1)"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg><span class="hidden">{{ t('strip.prev') }}: {{ tr(s, 'name') }}</span></button>
+          <button type="button" @click="slide($event, 1)"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8" /></svg><span class="hidden">{{ t('strip.next') }}: {{ tr(s, 'name') }}</span></button>
+        </div>
         <ul class="strip">
           <li v-for="(p, i) in series(s.slug)" :key="p.name"><button type="button" :style="{ aspectRatio: p.ratio }" @click="(e) => look(series(s.slug), i, e.currentTarget)"><img :src="`/photos/${p.name}-m.webp`" :alt="alt(p.name)" loading="lazy" /></button></li>
         </ul>
@@ -114,7 +126,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100svh; min-height: 600px; overflow: hidden; padding-top: var(--bar); }
+.hero { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100svh; min-height: 540px; overflow: hidden; padding-top: var(--bar); }
 .prints { height: 100%; }
 .fresh { position: absolute; right: calc(var(--edge) + 6vw); top: calc(var(--bar) + 2.5svh); height: min(43svh, 34vw); aspect-ratio: 0.74; padding: 12px; border: 0; background: var(--white); box-shadow: 0 18px 40px rgb(23 10 11 / 0.4); }
 .fresh img { width: 100%; height: 100%; object-fit: cover; }
@@ -127,6 +139,13 @@ onBeforeUnmount(() => {
 .intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 0.6rem var(--edge) clamp(1.1rem, 3svh, 2rem); }
 .intro .lead { max-width: 36ch; }
 .intro p { max-width: 40ch; }
+
+.intro > div { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.turn { display: flex; align-items: center; gap: 6px; padding: 0 var(--edge) 0.8rem; }
+.turn p { margin-right: auto; }
+.turn button { display: grid; place-items: center; width: 52px; height: 44px; border: 0; border-radius: 2px; background: var(--grey); }
+.turn button:hover { background: var(--ink); color: var(--white); }
+.turn svg { width: 10px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 
 .rolls { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 7vw, 6.5rem); padding: clamp(3.5rem, 8vw, 7rem) 0; }
 .wait { padding: 0 var(--edge); }
