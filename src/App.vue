@@ -92,7 +92,8 @@ onBeforeUnmount(() => {
 .foot.plain { padding: 1.2rem var(--edge); background: var(--white); color: var(--ink); }
 @media (max-width: 860px) {
   .bar { gap: 0.5rem; }
-  .brand { font-size: 1.25rem; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.25rem; }
+  .foot .lead a { display: inline-flex; align-items: center; min-height: 44px; }
   .go { padding: 0 0.8rem; }
   .foot { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }

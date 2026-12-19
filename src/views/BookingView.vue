@@ -110,6 +110,6 @@ legend { margin-bottom: 0.7rem; font-size: 1.25rem; font-weight: 600; }
 .days input:checked + span, .slots input:checked + span { background: var(--red) !important; color: var(--white); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.2rem; align-items: start; }
 .wide { grid-column: 1 / -1; }
-@media (max-width: 960px) { .page { grid-template-columns: minmax(0, 1fr); } aside { position: static; } .cover { height: 46svh; min-height: 260px; } }
-@media (max-width: 620px) { .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid { grid-template-columns: minmax(0, 1fr); } form > .btn { justify-self: stretch; } }
+@media (max-width: 960px) { .page { grid-template-columns: minmax(0, 1fr); } aside { position: static; order: 2; } .cover { height: 46svh; min-height: 260px; } form { padding-top: 0; gap: 1.8rem; } }
+@media (max-width: 620px) { .kinds { gap: 0 1.2rem; } .kinds span { font-size: min(1.6rem, 7vw); padding: 0.35em 0; } .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid { grid-template-columns: minmax(0, 1fr); } form > .btn { justify-self: stretch; } }
 </style>
