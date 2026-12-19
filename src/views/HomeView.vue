@@ -1,8 +1,8 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ScrollTrigger, calm, film, gsap, length, light, loadShop, locale, look, money, room, shop, t, tr } from '../app.js'
-import { COVER, alt, series } from '../photos.js'
+import { ScrollTrigger, calm, dark, film, gsap, length, light, loadShop, locale, look, money, room, shop, t, tr } from '../app.js'
+import { COVER, PHOTOS, alt, series } from '../photos.js'
 import Photo from '../components/Photo.vue'
 import Wall from '../components/Wall.vue'
 
@@ -10,6 +10,7 @@ const root = ref(null)
 const letters = computed(() => [...t('brand')])
 const stage = ref(calm ? 2 : 0)
 const hint = ref(-1)
+const FRESH = PHOTOS.findIndex((p) => p.name === 'portrait-3') // the one print that is finished from the start
 let peek
 let ctx
 
@@ -68,11 +69,12 @@ onBeforeUnmount(() => {
   <div ref="root">
     <section class="hero" @pointermove="(e) => calm || heat(e)">
       <Wall class="prints" />
+      <button v-if="!light" class="fresh" type="button" data-lit :aria-label="`${t('hero.open')}: ${alt(PHOTOS[FRESH].name)}`" @click="(e) => look(PHOTOS, FRESH, e.currentTarget)"><img :src="`/photos/${PHOTOS[FRESH].name}.webp`" alt="" /></button>
       <h1 class="name" :aria-label="t('brand')"><span v-for="(l, i) in letters" :key="i" aria-hidden="true">{{ l }}</span></h1>
       <div class="intro">
         <p class="lead">{{ t('hero.text') }}</p>
         <p>{{ t(light ? 'hero.hintLight' : 'hero.hint') }}</p>
-        <RouterLink class="btn" :to="{ name: 'booking', params: { locale } }">{{ t('hero.button') }}</RouterLink>
+        <RouterLink class="btn pick" :class="{ night: dark > 0 }" data-lit :to="{ name: 'home', params: { locale }, hash: '#kinds' }">{{ t('hero.button') }}<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1v17M1 11l7 7 7-7" /></svg></RouterLink>
       </div>
     </section>
 
@@ -95,7 +97,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section class="kinds" @pointermove="follow" @pointerleave="hint = -1">
+    <section id="kinds" class="kinds" @pointermove="follow" @pointerleave="hint = -1">
       <h2>{{ t('kinds.title') }}</h2>
       <ul>
         <li v-for="(s, i) in shop.shoots" :key="s.id">
@@ -112,8 +114,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100svh; min-height: 600px; overflow: hidden; padding-top: var(--bar); }
+.hero { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100svh; min-height: 600px; overflow: hidden; padding-top: var(--bar); }
 .prints { height: 100%; }
+.fresh { position: absolute; right: calc(var(--edge) + 6vw); top: calc(var(--bar) + 2.5svh); height: min(43svh, 34vw); aspect-ratio: 0.74; padding: 12px; border: 0; background: var(--white); box-shadow: 0 18px 40px rgb(23 10 11 / 0.4); }
+.fresh img { width: 100%; height: 100%; object-fit: cover; }
+.pick { gap: 0.9rem; min-height: 68px; padding-inline: 2rem; font-size: 1.3rem; }
+.pick svg { width: 16px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.pick.night { background: var(--white); color: var(--ink); }
+.pick.night:hover { background: var(--ink); color: var(--white); }
 .name { display: flex; justify-content: space-between; overflow: hidden; padding: 0.04em var(--edge) 0.1em; font-size: min(21vw, 38svh); line-height: 0.92; white-space: nowrap; }
 .name span { display: inline-block; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 0.6rem var(--edge) clamp(1.1rem, 3svh, 2rem); }

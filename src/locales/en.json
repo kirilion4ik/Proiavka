@@ -20,7 +20,8 @@
     "text": "A photo studio. We shoot people and things the way you want to remember them.",
     "hint": "Drag the wall of prints any way you like. Where there is light, they develop.",
     "hintLight": "Drag the wall of prints sideways. Tap a print to open it.",
-    "button": "Book a shoot"
+    "button": "Choose a shoot",
+    "open": "Open the print"
   },
   "rolls": "Series of photos",
   "tray": ["First the paper is blank", "Then the shadows come", "And there is that very day"],

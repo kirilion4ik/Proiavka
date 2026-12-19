@@ -51,6 +51,14 @@ function draw(time) {
     ctx.fillStyle = g
     ctx.fillRect(x - r, y - r, r * 2, r * 2)
   }
+  // What is marked data-lit stays in its own colours. Nothing may open under the header.
+  ctx.fillStyle = '#000'
+  for (const it of document.querySelectorAll('[data-lit]')) {
+    const b = it.getBoundingClientRect()
+    if (b.bottom < 0 || b.top > innerHeight) continue
+    const top = Math.max(b.top, 80)
+    ctx.fillRect(b.left / STEP, top / STEP, b.width / STEP, Math.max(b.bottom - top, 0) / STEP)
+  }
 }
 
 let on = false
